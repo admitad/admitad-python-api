@@ -118,6 +118,23 @@ class CampaignsForWebsiteTestCase(BaseTestCase):
 
         self.assertIn('status', result)
 
+    def test_campaign_get_goto_link_request(self):
+        with responses.RequestsMock() as resp:
+            resp.add(
+                resp.GET,
+                self.prepare_url(
+                    CampaignsForWebsite.GOTO_LINK_URL,
+                    campaign_id=88,
+                    website_id=10,
+                ),
+                match_querystring=True,
+                json={'gotolink': 'https://example.com/g/abc/'},
+                status=200,
+            )
+            result = self.client.CampaignsForWebsite.getGotoLink(10, 88)
+
+        self.assertIn('gotolink', result)
+
 
 class CampaignsConnectWebsiteTestCase(BaseTestCase):
 
@@ -144,6 +161,19 @@ class CampaignsConnectWebsiteTestCase(BaseTestCase):
                 status=200
             )
             result = self.client.CampaignsManage.disconnect(10, 22)
+
+        self.assertIn('status', result)
+
+    def test_campaign_detach_websites_request(self):
+        with responses.RequestsMock() as resp:
+            resp.add(
+                resp.POST,
+                self.prepare_url(CampaignsManage.DISCONNECT_URL, campaign_id=10, website_id=22),
+                match_querystring=True,
+                json={'status': 'ok'},
+                status=200,
+            )
+            result = self.client.CampaignsManage.detach(10, 22)
 
         self.assertIn('status', result)
 

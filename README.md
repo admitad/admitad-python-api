@@ -322,6 +322,8 @@ res = client.CampaignsManage.connect(6, 22)
 res = client.CampaignsManage.connect(c_id=6, w_id=22)
 res = client.CampaignsManage.disconnect(6, 22)
 res = client.CampaignsManage.disconnect(c_id=6, w_id=22)
+res = client.CampaignsManage.detach(6, 22)
+res = client.CampaignsForWebsite.getGotoLink(22, 6)
 ```
 
 
