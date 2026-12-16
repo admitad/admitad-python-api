@@ -177,3 +177,11 @@ class CampaignsManage(Item):
         }
 
         return self.transport.post().request(**request_data)
+
+    def detach(self, c_id: int, w_id: int, **kwargs: dict) -> dict:
+        """
+        Detach an advertising campaign from a website (alias for disconnect).
+
+        Admitad REST path uses ``detach``; this name mirrors the API route.
+        """
+        return self.disconnect(c_id, w_id, **kwargs)

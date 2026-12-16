@@ -24,3 +24,7 @@ jobs:
           python -m pip install ".[test]"
       - name: Run tests
         run: python -m nose2 -s admitad/tests
+      - name: Audit runtime dependency (requests)
+        run: |
+          python -m pip install pip-audit "requests>=2.34.2,<3"
+          pip-audit --path "$(python -c 'import requests; print(requests.__path__[0])')"
